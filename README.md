@@ -126,6 +126,14 @@ npm run build
 - **Single-Shop User Account**: Each account manages its own isolated inventory; multi-staff roles (cashier vs. manager) are out of scope.
 - **No Product Images or CSV Export**: Kept intentionally minimal for a 72-hour MVP.
 
-## AI Development Experience
-- Built in structured phases (plan -> backend setup & auth -> products -> stock movements & dashboard -> React frontend -> automated tests -> documentation) to keep every layer clean and verifiable.
-- See `CODE0_LOG.md` for my personal task-by-task log.
+## Testing Details
+Backend integration tests use **Jest**, **Supertest**, and **`mongodb-memory-server`** (isolated in-memory MongoDB cleared after each test):
+- **`server/tests/auth.test.js`**: Registration, duplicate email (`409`), validation errors (`400`), login/invalid credentials (`401`), `/me` with valid/missing/expired JWTs, and `/logout`.
+- **`server/tests/product.test.js`**: Product CRUD, per-user unique SKU (`409` for same user, `201` for different user), cross-user access blocking (`404`), search, category filter, pagination, and invalid ObjectId (`400`).
+- **`server/tests/stock.test.js`**: Initial stock movement, stock-in/out, movement history, preventing negative stock (`400`), concurrent stock-out race condition (`Promise.all`), cross-user movement blocking, and dashboard totals.
+
+Verified with `cd server; npm test`: **3 test suites, 13 tests passed**.  
+Frontend production build verified with `cd client; npm run build` (**117 modules** bundled cleanly).
+
+## Code0 Development Report
+See [CODE0_REPORT.md](CODE0_REPORT.md) and [CODE0_LOG.md](CODE0_LOG.md).
