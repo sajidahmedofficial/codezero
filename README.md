@@ -111,7 +111,15 @@ npm run build
 | `GET` | `/api/dashboard` | Bearer JWT | Total products, stock value, low-stock list |
 
 ## Screenshots
-> Add screenshots of Dashboard, Products list, Product detail / stock movement history, and Mobile view here before final submission.
+
+### Dashboard & Low-Stock Alerts
+![StockPilot Dashboard](docs/screenshots/dashboard.png)
+
+### Products List (Search, Filter & Pagination)
+![StockPilot Products](docs/screenshots/products.png)
+
+### Product Detail & Stock Movement History
+![StockPilot Product Detail](docs/screenshots/product-detail.png)
 
 ## Known Limitations
 - **Stateless JWT Logout**: Calling `/api/auth/logout` clears the token on the client, but a previously issued JWT remains valid until its `JWT_EXPIRES_IN` deadline unless a server-side token blocklist (e.g., Redis) is added.
